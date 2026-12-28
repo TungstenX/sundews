@@ -3,5 +3,5 @@
   "app_version": "0.1.0",
   "host": "127.0.0.1",
   "port": 8000,
-  "stream_throttle_delay_seconds": 0.005
+  "stream_throttle_delay_seconds": 1.0
 }

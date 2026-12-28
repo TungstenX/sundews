@@ -8,8 +8,7 @@ def generate_synthetic_env() -> str:
     rand_pass = "".join(random.choices(string.ascii_letters + string.digits, k=16))
 
     lines = [
-        "# Sundews Synthetic Environment Configuration",
-        "APP_NAME=Sundews_Trap_Service",
+        "APP_NAME=Sundews_Service",
         "APP_ENV=production",
         "DEBUG=false",
         f"SECRET_KEY={rand_hex}",
@@ -32,7 +31,7 @@ def generate_synthetic_content(path_variable: str) -> str:
     """
     path_lower = path_variable.lower()
 
-    if path_lower.endswith(".env") or path_variable == ".env":
+    if path_lower.startswith(".env.") or path_variable == ".env":
         return generate_synthetic_env()
 
     if path_lower.endswith(".json"):
